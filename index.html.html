@@ -1,0 +1,1039 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+:root{
+  --gold:#D4A017;--cream:#FDF6E3;--dark:#0D0804;--warm:#8B3A15;
+  --accent:#E8C36A;--rose:#C0392B;--plum:#6C3483;--teal:#117A65;
+  --pink:#E91E63;--purple:#9C27B0;
+}
+body{background:var(--dark);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* ══════════ GATE SCREEN ══════════ */
+#gate{
+  position:fixed;inset:0;z-index:9999;background:#080404;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;
+  transition:clip-path 1.2s cubic-bezier(.77,0,.18,1),opacity .8s;
+  clip-path:circle(150% at 50% 50%);
+}
+#gate.shatter{
+  animation:shatter-out .9s ease-in forwards;
+}
+@keyframes shatter-out{
+  0%{clip-path:circle(150% at 50% 50%);opacity:1}
+  60%{clip-path:circle(2% at 50% 50%);opacity:1}
+  100%{clip-path:circle(0% at 50% 50%);opacity:0;visibility:hidden}
+}
+
+/* floating rose petals on gate */
+.petal{
+  position:absolute;font-size:1.4rem;
+  animation:petal-fall linear infinite;opacity:0;
+  pointer-events:none;
+}
+@keyframes petal-fall{
+  0%{transform:translateY(-60px) rotate(0deg);opacity:0}
+  10%{opacity:.7}
+  90%{opacity:.5}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+.gate-emoji{font-size:5rem;margin-bottom:1.5rem;animation:pulse-glow 2s ease-in-out infinite}
+@keyframes pulse-glow{
+  0%,100%{filter:drop-shadow(0 0 10px #D4A017);transform:scale(1)}
+  50%{filter:drop-shadow(0 0 30px #E8C36A);transform:scale(1.08)}
+}
+
+.gate-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,5vw,3rem);font-weight:300;
+  color:var(--cream);letter-spacing:.08em;margin-bottom:.5rem;
+}
+.gate-name-display{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(2.5rem,9vw,5rem);
+  background:linear-gradient(135deg,#E8C36A,#D4A017,#ff6b9d);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:2rem;line-height:1.1;
+}
+.gate-subtitle{
+  font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;
+  color:rgba(253,246,227,.5);margin-bottom:3rem;
+}
+
+/* CANDLE SCENE */
+.candle-scene{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;gap:18px;margin-bottom:2.5rem}
+
+.candle-unit{display:flex;flex-direction:column;align-items:center}
+.flame-group{position:relative;width:22px;height:34px;margin-bottom:0}
+.flame-outer{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:22px;height:34px;
+  background:radial-gradient(ellipse at 50% 80%,#ff6600 0%,#ffaa00 40%,rgba(255,200,0,.3) 70%,transparent 100%);
+  border-radius:50% 50% 30% 30%/60% 60% 40% 40%;
+  animation:flame-dance 1.3s ease-in-out infinite alternate;
+  filter:blur(.5px);
+}
+.flame-inner{
+  position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  width:11px;height:20px;
+  background:radial-gradient(ellipse at 50% 80%,#fff 0%,#fffde7 50%,rgba(255,238,88,.5) 100%);
+  border-radius:50% 50% 30% 30%/60% 60% 40% 40%;
+  animation:flame-dance 1s ease-in-out infinite alternate-reverse;
+}
+@keyframes flame-dance{
+  0%{transform:translateX(-50%) scaleX(1) scaleY(1) rotate(-2deg)}
+  100%{transform:translateX(-50%) scaleX(.85) scaleY(1.08) rotate(2deg)}
+}
+.candle-body{
+  width:18px;height:60px;border-radius:3px 3px 2px 2px;
+  background:linear-gradient(180deg,#ffeaa7 0%,#fdcb6e 50%,#e17055 100%);
+  position:relative;
+}
+.candle-body::after{
+  content:'';position:absolute;top:0;left:3px;right:3px;
+  height:100%;background:rgba(255,255,255,.2);border-radius:1px;
+}
+.candle-drip{
+  position:absolute;top:8px;right:-3px;width:6px;height:12px;
+  background:#ffeaa7;border-radius:0 0 50% 50%;opacity:.8;
+}
+.candle-base{width:24px;height:6px;border-radius:3px;background:linear-gradient(180deg,#636e72,#2d3436)}
+
+.candle-unit.big .candle-body{width:24px;height:80px}
+.candle-unit.big .candle-base{width:30px}
+.candle-unit.big .flame-outer{width:28px;height:42px}
+.candle-unit.big .flame-inner{width:14px;height:26px}
+.candle-unit.big .flame-group{width:28px;height:42px}
+.candle-unit.mid .candle-body{width:18px;height:65px}
+.candle-unit.sm .candle-body{width:14px;height:50px}
+.candle-unit.sm .candle-base{width:18px}
+.candle-unit.sm .flame-outer{width:18px;height:28px}
+.candle-unit.sm .flame-inner{width:9px;height:17px}
+.candle-unit.sm .flame-group{width:18px;height:28px}
+
+.flame-group.out .flame-outer,.flame-group.out .flame-inner{animation:none;opacity:0}
+.flame-group.out::after{
+  content:'~';position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  font-size:16px;color:rgba(200,200,200,.6);
+  animation:smoke-rise 1.5s ease-out forwards;
+}
+@keyframes smoke-rise{
+  0%{opacity:.8;transform:translateX(-50%) translateY(0) scaleX(1)}
+  100%{opacity:0;transform:translateX(-60%) translateY(-30px) scaleX(2)}
+}
+
+/* Mic bar */
+.mic-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:1.5rem}
+.mic-label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(212,160,23,.7)}
+.mic-track{width:220px;height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.mic-fill{height:100%;width:0%;background:linear-gradient(90deg,#D4A017,#ff6b9d);border-radius:3px;transition:width .08s}
+
+.blow-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.gate-btn{
+  padding:12px 28px;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;
+  cursor:pointer;letter-spacing:.05em;border:none;transition:transform .2s,box-shadow .2s,opacity .2s;
+}
+.gate-btn:hover{transform:scale(1.05)}
+.gate-btn.primary{background:linear-gradient(135deg,#D4A017,#8B3A15);color:#fff;box-shadow:0 8px 30px rgba(212,160,23,.3)}
+.gate-btn.secondary{background:transparent;border:1px solid rgba(212,160,23,.4);color:var(--gold)}
+
+/* ══════════ PARTICLES ══════════ */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* ══════════ MAGIC REVEAL FLASH ══════════ */
+#flash{position:fixed;inset:0;z-index:9000;background:#fff;opacity:0;pointer-events:none;transition:opacity .1s}
+
+/* ══════════ MAIN CONTENT ══════════ */
+#main{opacity:0;transition:opacity 1.4s ease}
+#main.alive{opacity:1}
+
+/* ══════════ EDIT BAR ══════════ */
+.edit-bar{
+  display:none;position:fixed;top:0;left:0;right:0;z-index:800;
+  background:rgba(212,160,23,.96);color:#0D0804;
+  padding:6px 1rem;text-align:center;font-size:.78rem;font-weight:500;letter-spacing:.04em;
+  backdrop-filter:blur(10px);
+}
+.edit-bar button{background:#0D0804;color:var(--accent);border:none;border-radius:3px;font-size:.7rem;padding:2px 10px;cursor:pointer;margin-left:8px}
+
+/* ══════════ HERO ══════════ */
+.hero{
+  min-height:100vh;scroll-snap-align:start;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;z-index:1;text-align:center;padding:4rem 2rem 3rem;overflow:hidden;
+}
+.hero-aurora{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%,rgba(155,89,182,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%,rgba(212,160,23,.1) 0%,transparent 60%),
+    radial-gradient(ellipse 70% 60% at 50% 40%,rgba(233,30,99,.07) 0%,transparent 70%);
+  animation:aurora-shift 8s ease-in-out infinite alternate;
+}
+@keyframes aurora-shift{
+  0%{opacity:.6}50%{opacity:1}100%{opacity:.7}
+}
+.hero-stars{position:absolute;inset:0;pointer-events:none}
+.hero-star{
+  position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;
+  animation:star-twinkle ease-in-out infinite;
+}
+@keyframes star-twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.3)}}
+
+.hero-tag{
+  font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);
+  opacity:0;animation:rise .9s .3s forwards;margin-bottom:.8rem;
+}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,13vw,10rem);font-weight:700;line-height:.88;
+  background:linear-gradient(135deg,var(--accent) 0%,var(--gold) 40%,var(--warm) 80%,#E91E63 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  opacity:0;animation:rise 1s .5s forwards;
+}
+.hero-name{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(2.5rem,10vw,7rem);color:var(--cream);
+  opacity:0;animation:rise 1s .75s forwards;margin-top:.2rem;
+  text-shadow:0 0 60px rgba(212,160,23,.3);
+}
+.hero-date{
+  font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(253,246,227,.45);margin-top:1.2rem;
+  opacity:0;animation:rise .8s 1.1s forwards;
+}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  opacity:0;animation:fade-in 1s 2.5s forwards;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.hero-scroll span{font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.hero-scroll-arrow{
+  width:18px;height:18px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);
+  transform:rotate(45deg);animation:bounce-arr 1.6s infinite;
+}
+@keyframes bounce-arr{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(7px)}}
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+
+/* ══════════ SECTION COMMON ══════════ */
+section{position:relative;z-index:1;scroll-snap-align:start}
+.inner{max-width:900px;margin:0 auto;padding:7rem 2rem}
+.sec-label{
+  font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);
+  display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;
+}
+.sec-label::after{content:'';flex:1;height:.5px;background:linear-gradient(to right,rgba(212,160,23,.5),transparent)}
+
+/* ══════════ LETTER SECTION ══════════ */
+.letter-bg{background:linear-gradient(180deg,var(--dark) 0%,#100704 50%,var(--dark) 100%)}
+.letter-quote-mark{
+  font-family:'Cormorant Garamond',serif;font-size:8rem;
+  color:rgba(212,160,23,.12);line-height:.5;display:block;margin-bottom:-1rem;
+}
+.letter-body{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.25rem,2.5vw,1.75rem);line-height:1.85;color:var(--cream);
+  max-width:720px;
+}
+.letter-body em{font-style:italic;color:var(--accent)}
+.letter-sig{
+  margin-top:2.5rem;font-family:'Dancing Script',cursive;font-size:2rem;
+  color:var(--gold);display:block;
+}
+
+/* ══════════ POLAROID GALLERY ══════════ */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2rem;perspective:1400px;
+}
+@media(max-width:680px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+.pcard-wrap{cursor:pointer}
+.pcard{
+  position:relative;transform-style:preserve-3d;
+  transition:transform .7s cubic-bezier(.23,1,.32,1);
+  height:300px;
+}
+.pcard.flipped{transform:rotateY(180deg)}
+.pcard-front,.pcard-back{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:3px;
+  box-shadow:0 8px 40px rgba(0,0,0,.6);
+}
+.pcard-front{
+  background:#faf8f0;padding:10px 10px 44px;
+  display:flex;flex-direction:column;
+}
+.pcard-photo{flex:1;background:rgba(212,160,23,.1);overflow:hidden;position:relative}
+.pcard-photo img{width:100%;height:100%;object-fit:cover}
+.pcard-photo-placeholder{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:6px;
+}
+.pcard-photo-placeholder span{font-size:2rem;opacity:.2}
+.pcard-photo-placeholder p{font-size:.65rem;color:rgba(0,0,0,.25);letter-spacing:.05em}
+.pcard-caption{
+  position:absolute;bottom:8px;left:0;right:0;text-align:center;
+  font-size:.72rem;color:#555;font-family:'Cormorant Garamond',serif;font-style:italic;
+  padding:0 8px;
+}
+.pcard-back{
+  background:linear-gradient(135deg,#1a0a05,#2d0f08);
+  transform:rotateY(180deg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1.5rem;text-align:center;
+  border:1px solid rgba(212,160,23,.2);
+}
+.pcard-back-icon{font-size:2.2rem;margin-bottom:.7rem}
+.pcard-back-msg{font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.65;color:var(--cream);font-style:italic}
+.pcard-back-date{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:.8rem}
+.gallery-tip{
+  text-align:center;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(212,160,23,.5);margin-bottom:2rem;
+}
+
+/* ══════════ CONSTELLATION REASONS ══════════ */
+.reasons-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.8rem);
+  color:var(--accent);margin-bottom:.5rem;font-weight:300;
+}
+.reasons-subtitle{font-size:1rem;color:rgba(253,246,227,.4);margin-bottom:3rem}
+.reason-items{display:flex;flex-direction:column;gap:0}
+.reason-item{
+  display:flex;gap:1.5rem;align-items:flex-start;
+  padding:1.4rem 1.5rem;border-bottom:.5px solid rgba(212,160,23,.1);
+  transition:background .3s,transform .3s;cursor:default;
+}
+.reason-item:first-child{border-top:.5px solid rgba(212,160,23,.1)}
+.reason-item:hover{background:rgba(212,160,23,.04);transform:translateX(8px)}
+.reason-num{
+  font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;
+  color:rgba(212,160,23,.25);line-height:1;min-width:2.5rem;
+}
+.reason-text{font-size:1rem;line-height:1.7;color:rgba(253,246,227,.82);padding-top:.4rem}
+
+/* ══════════ TIMELINE ══════════ */
+.tl-wrap{position:relative;padding-left:3rem}
+.tl-line{
+  position:absolute;left:1rem;top:.5rem;bottom:.5rem;width:1px;
+  background:linear-gradient(to bottom,transparent,rgba(212,160,23,.4) 5%,rgba(212,160,23,.4) 95%,transparent);
+}
+.tl-entry{position:relative;margin-bottom:3rem}
+.tl-entry:last-child{margin-bottom:0}
+.tl-node{
+  position:absolute;left:-3rem;top:.3rem;
+  width:1.8rem;height:1.8rem;border-radius:50%;
+  background:var(--dark);border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;
+}
+.tl-year{
+  font-size:.65rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.4rem;
+}
+.tl-text{
+  font-family:'Cormorant Garamond',serif;font-size:1.25rem;
+  line-height:1.6;color:rgba(253,246,227,.85);
+}
+
+/* ══════════ QUOTE BLOCK ══════════ */
+.quote-section{
+  background:
+    linear-gradient(135deg,rgba(155,39,176,.07) 0%,transparent 50%),
+    linear-gradient(225deg,rgba(212,160,23,.07) 0%,transparent 50%);
+  border-top:.5px solid rgba(212,160,23,.1);border-bottom:.5px solid rgba(212,160,23,.1);
+}
+.big-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.4rem,3.5vw,2.4rem);font-weight:300;font-style:italic;
+  line-height:1.6;color:var(--cream);
+  border-left:2px solid var(--gold);padding-left:2rem;
+}
+
+/* ══════════ WISH FINALE ══════════ */
+.finale{text-align:center;padding-bottom:8rem;scroll-snap-align:start}
+.finale-inner{max-width:720px;margin:0 auto;padding:6rem 2rem}
+.finale-cake{
+  font-size:clamp(4rem,12vw,8rem);display:block;margin-bottom:1.5rem;
+  animation:float 2.8s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.finale-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,6vw,4.5rem);font-weight:700;
+  background:linear-gradient(135deg,var(--accent),var(--gold),#E91E63);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:1rem;
+}
+.finale-sub{
+  font-size:1rem;color:rgba(253,246,227,.5);line-height:1.8;
+  max-width:480px;margin:0 auto 3rem;
+}
+.firework-btn{
+  background:linear-gradient(135deg,var(--gold),#E91E63,var(--purple));
+  background-size:200% 200%;color:#fff;border:none;
+  padding:16px 42px;border-radius:50px;
+  font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;
+  cursor:pointer;letter-spacing:.06em;
+  animation:gradient-shift 3s ease infinite;
+  transition:transform .2s,box-shadow .2s;
+}
+.firework-btn:hover{transform:scale(1.06);box-shadow:0 12px 40px rgba(212,160,23,.4)}
+@keyframes gradient-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* ══════════ REVEAL ANIMATION ══════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .8s ease,transform .8s ease}
+.reveal-left.in{opacity:1;transform:none}
+
+/* ══════════ FIREWORKS CANVAS ══════════ */
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none}
+
+/* ══════════ MODAL ══════════ */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:10000;align-items:center;justify-content:center;padding:1.5rem}
+.overlay.open{display:flex}
+.modal{
+  background:#160b04;border:1px solid rgba(212,160,23,.3);border-radius:20px;
+  padding:2rem;width:100%;max-width:620px;max-height:88vh;overflow-y:auto;
+}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--accent);margin-bottom:.3rem}
+.modal-sub{font-size:.78rem;color:rgba(255,255,255,.35);margin-bottom:1.5rem}
+.fgrp{margin-bottom:1.1rem}
+.fgrp label{display:block;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.fgrp input,.fgrp textarea{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(212,160,23,.2);
+  border-radius:8px;color:var(--cream);font-family:'DM Sans',sans-serif;
+  font-size:.88rem;padding:9px 13px;outline:none;resize:vertical;transition:border-color .2s;
+}
+.fgrp input:focus,.fgrp textarea:focus{border-color:rgba(212,160,23,.55)}
+.mactions{display:flex;gap:10px;justify-content:flex-end;margin-top:1.5rem;flex-wrap:wrap}
+.mbtn{padding:10px 22px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer}
+.mbtn.save{background:var(--gold);color:#0D0804;border:none}
+.mbtn.cancel{background:transparent;border:1px solid rgba(212,160,23,.3);color:var(--cream)}
+.mem-ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mem-ed-card{
+  border:1px solid rgba(212,160,23,.18);border-radius:10px;padding:12px;
+}
+.mem-ed-card p{font-size:.68rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.upload-zone{
+  border:1px dashed rgba(212,160,23,.28);border-radius:6px;
+  padding:10px;text-align:center;cursor:pointer;font-size:.7rem;
+  color:rgba(255,255,255,.35);margin-bottom:7px;position:relative;
+  transition:border-color .2s;
+}
+.upload-zone:hover{border-color:rgba(212,160,23,.55)}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-zone img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:none}
+.upload-zone.loaded img{display:block}
+.upload-zone .up-text{font-size:1.2rem;display:block;margin-bottom:3px;opacity:.4}
+
+@media(max-width:540px){
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .mem-ed-grid{grid-template-columns:1fr}
+  html{scroll-snap-type:none}
+}
+
+/* CONFETTI burst overlay */
+#burst{position:fixed;inset:0;pointer-events:none;z-index:9998}
+</style>
+</head>
+<body>
+
+<!-- ══ GATE ══ -->
+<div id="gate">
+  <div id="petals-container"></div>
+
+  <div class="gate-emoji">🎂</div>
+  <p class="gate-title">A love letter wrapped in starlight,</p>
+  <p class="gate-title">waiting just for you —</p>
+  <p class="gate-name-display" id="gate-name">My Love</p>
+  <p class="gate-subtitle">Blow out the candles to begin</p>
+
+  <div class="candle-scene">
+    <div class="candle-unit sm">
+      <div class="flame-group" id="f1"><div class="flame-outer"></div><div class="flame-inner"></div></div>
+      <div class="candle-body" style="background:linear-gradient(180deg,#fd79a8,#e84393,#c0392b)"><div class="candle-drip"></div></div>
+      <div class="candle-base"></div>
+    </div>
+    <div class="candle-unit mid">
+      <div class="flame-group" id="f2"><div class="flame-outer"></div><div class="flame-inner"></div></div>
+      <div class="candle-body" style="background:linear-gradient(180deg,#a29bfe,#6c5ce7,#4834d4)"><div class="candle-drip" style="left:-3px;right:auto"></div></div>
+      <div class="candle-base"></div>
+    </div>
+    <div class="candle-unit big">
+      <div class="flame-group" id="f3"><div class="flame-outer"></div><div class="flame-inner"></div></div>
+      <div class="candle-body" style="background:linear-gradient(180deg,#ffeaa7,#fdcb6e,#e17055)"><div class="candle-drip"></div></div>
+      <div class="candle-base"></div>
+    </div>
+    <div class="candle-unit mid">
+      <div class="flame-group" id="f4"><div class="flame-outer"></div><div class="flame-inner"></div></div>
+      <div class="candle-body" style="background:linear-gradient(180deg,#55efc4,#00b894,#00695c)"><div class="candle-drip" style="left:-3px;right:auto"></div></div>
+      <div class="candle-base"></div>
+    </div>
+    <div class="candle-unit sm">
+      <div class="flame-group" id="f5"><div class="flame-outer"></div><div class="flame-inner"></div></div>
+      <div class="candle-body" style="background:linear-gradient(180deg,#fab1a0,#e17055,#c0392b)"><div class="candle-drip"></div></div>
+      <div class="candle-base"></div>
+    </div>
+  </div>
+
+  <div class="mic-wrap">
+    <p class="mic-label" id="mic-status">🎤 Blow into your microphone</p>
+    <div class="mic-track"><div class="mic-fill" id="mic-fill"></div></div>
+  </div>
+
+  <div class="blow-actions">
+    <button class="gate-btn primary" onclick="blowAll()">💨 Blow the candles</button>
+    <button class="gate-btn secondary" onclick="skipGate()">Skip →</button>
+  </div>
+</div>
+
+<!-- ══ FLASH ══ -->
+<div id="flash"></div>
+
+<!-- ══ CANVASES ══ -->
+<canvas id="fireworks"></canvas>
+<canvas id="burst"></canvas>
+<canvas id="particles"></canvas>
+
+<!-- ══ EDIT BAR ══ -->
+<div class="edit-bar" id="edit-bar">
+  ✏️ Personalise this surprise page
+  <button onclick="openEditor()">Open Editor</button>
+</div>
+
+<!-- ══════════════ MAIN CONTENT ══════════════ -->
+<div id="main">
+
+<!-- HERO -->
+<section class="hero" id="s-hero">
+  <div class="hero-aurora"></div>
+  <div class="hero-stars" id="hero-stars"></div>
+  <p class="hero-tag">Today is the most beautiful day —</p>
+  <h1 class="hero-h1">Happy<br>Birthday</h1>
+  <p class="hero-name" id="hero-name">My Love</p>
+  <p class="hero-date" id="hero-date">May this day feel as magical as you are</p>
+  <div class="hero-scroll" onclick="scrollTo('s-letter')">
+    <span>scroll</span><div class="hero-scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section class="letter-bg" id="s-letter">
+  <div class="inner">
+    <p class="sec-label reveal">A note from my heart</p>
+    <span class="letter-quote-mark reveal">"</span>
+    <p class="letter-body reveal" id="letter-body">
+      Every single day I get to wake up knowing you exist in this world — that's the greatest gift I've ever been given. You are <em>laughter in the dark</em>, warmth in the cold, and the one voice that makes everything feel okay.<br><br>
+      Watching you move through life with that light you carry — your kindness, your fire, your ridiculous ability to make everyone around you feel seen — I fall a little more in love with who you are every single day.<br><br>
+      Today the universe celebrates the day it decided to give the world <em>you</em>. And I celebrate it with everything I have. Happy birthday, my love. <em>This one is for you.</em>
+    </p>
+    <span class="letter-sig reveal" id="letter-sig">— Forever yours</span>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="s-gallery">
+  <div class="inner">
+    <p class="sec-label reveal">Us, frame by frame</p>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--accent);font-weight:300;margin-bottom:.5rem" class="reveal">Our favourite moments</h2>
+    <p class="gallery-tip reveal">Tap a photo to flip it 💌</p>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section" id="s-quote">
+  <div class="inner">
+    <p class="sec-label reveal">Words that say it</p>
+    <blockquote class="big-quote reveal" id="big-quote">
+      "You are the finest, loveliest, tenderest, and most beautiful person I have ever known — and even that is an understatement."
+    </blockquote>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="s-timeline">
+  <div class="inner">
+    <p class="sec-label reveal">Our story</p>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--accent);font-weight:300;margin-bottom:3rem" class="reveal">How we got here</h2>
+    <div class="tl-wrap reveal">
+      <div class="tl-line"></div>
+      <div id="tl-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section id="s-reasons">
+  <div class="inner">
+    <p class="sec-label reveal">Why you are everything</p>
+    <h2 class="reasons-title reveal" id="reasons-title">Things I love about you</h2>
+    <p class="reasons-subtitle reveal">Every single one is true.</p>
+    <div class="reason-items" id="reason-items"></div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale" id="s-finale">
+  <div class="finale-inner">
+    <span class="finale-cake reveal">🎂</span>
+    <h2 class="finale-h2 reveal" id="finale-h2">Make a wish!</h2>
+    <p class="finale-sub reveal" id="finale-sub">May this year bring you everything your heart has ever quietly hoped for. You deserve the whole sky.</p>
+    <button class="firework-btn reveal" onclick="launchFireworks()">🎆 Light up the sky for you</button>
+  </div>
+</section>
+
+</div><!-- /main -->
+
+<!-- ══ EDITOR MODAL ══ -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>Personalise the surprise ✨</h2>
+    <p class="modal-sub">Fill in the details — it all updates instantly.</p>
+    <div class="fgrp"><label>Their name</label><input id="ed-name" type="text" placeholder="e.g. Riya, Arjun..."/></div>
+    <div class="fgrp"><label>Your name / signature</label><input id="ed-yourname" type="text" placeholder="e.g. Forever yours, Arjun"/></div>
+    <div class="fgrp"><label>Birthday date (shown on hero)</label><input id="ed-date" type="text" placeholder="e.g. May 28, 2025"/></div>
+    <div class="fgrp"><label>Your letter (personal message)</label><textarea id="ed-letter" rows="6" placeholder="Write your heartfelt message..."></textarea></div>
+    <div class="fgrp"><label>Special quote you love</label><input id="ed-quote" type="text" placeholder="Any quote that reminds you of them..."/></div>
+    <div class="fgrp"><label>Things you love (one per line)</label><textarea id="ed-reasons" rows="6" placeholder="Your laugh is the best sound in the world&#10;The way you care so deeply for everyone..."></textarea></div>
+    <div class="fgrp"><label>Your story / timeline (Year | Memory, one per line)</label><textarea id="ed-timeline" rows="4" placeholder="2020 | The day everything changed&#10;2022 | That road trip we'll never forget"></textarea></div>
+    <div class="fgrp">
+      <label>Photos &amp; messages — 6 slots (tap each to upload)</label>
+      <div class="mem-ed-grid" id="mem-ed-grid"></div>
+    </div>
+    <div class="mactions">
+      <button class="mbtn cancel" onclick="closeEditor()">Cancel</button>
+      <button class="mbtn save" onclick="saveEdits()">Save &amp; reveal ✨</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════ STATE ══════════════════ */
+const DEF = {
+  name:'My Love', yourname:'Forever yours', date:'Today is your day ✨',
+  letter:'',
+  quote:'"You are the finest, loveliest, tenderest, and most beautiful person I have ever known — and even that is an understatement."',
+  reasons:[
+    'Your laugh — it rewires something in my brain every single time.',
+    'The way you love people. Fiercely, quietly, completely.',
+    'How you make even ordinary Tuesdays feel like something worth remembering.',
+    'Your strength. You carry so much without ever letting it break you.',
+    'The way your eyes light up when you talk about something you love.',
+    'That you chose me — and keep choosing me — every single day.',
+    'How you make every room feel warmer just by walking into it.',
+    'You are, simply, my favourite person on this entire earth.'
+  ],
+  timeline:[
+    {year:'The beginning', emoji:'⭐', text:'The moment before you, and the moment after. Nothing has ever been the same.'},
+    {year:'Growing together', emoji:'🌱', text:'Every late night, every hard day, every burst of joy — all of it, with you.'},
+    {year:'The moments that matter', emoji:'💛', text:'The ones we don\'t post anywhere. The ones that live only in us.'},
+    {year:'Right now', emoji:'🎂', text:'Another year around the sun — and I get to be there for every single one.'},
+  ],
+  memories:[
+    {date:'A beautiful day',caption:'Add your caption',back:'Every time I see this photo I smile without even trying.',img:null},
+    {date:'A beautiful day',caption:'Add your caption',back:'This is one of my absolute favourites.',img:null},
+    {date:'A beautiful day',caption:'Add your caption',back:'I never want to forget this moment.',img:null},
+    {date:'A beautiful day',caption:'Add your caption',back:'Here\'s to so many more of these.',img:null},
+    {date:'A beautiful day',caption:'Add your caption',back:'This one lives in my heart forever.',img:null},
+    {date:'A beautiful day',caption:'Add your caption',back:'You were glowing — just like always.',img:null},
+  ]
+};
+
+let S = JSON.parse(JSON.stringify(DEF));
+try{const sv=localStorage.getItem('bday_master_v2');if(sv)S={...S,...JSON.parse(sv)}}catch(e){}
+const imgStore={};
+
+function save(){try{localStorage.setItem('bday_master_v2',JSON.stringify(S))}catch(e){}}
+
+/* ══════════════════ RENDER ══════════════════ */
+function render(){
+  const n=S.name||'My Love', yn=S.yourname||'Forever yours';
+
+  // Gate + hero
+  document.getElementById('gate-name').textContent=n;
+  document.getElementById('hero-name').textContent=n;
+  document.getElementById('hero-date').textContent=S.date||DEF.date;
+  document.title=`Happy Birthday, ${n}! 🎂`;
+  document.getElementById('finale-h2').textContent=`Make a wish, ${n}!`;
+
+  // Letter
+  const lb=document.getElementById('letter-body');
+  lb.innerHTML=S.letter&&S.letter.trim()
+    ? S.letter.replace(/\n/g,'<br>')
+    : DEF.letter.replace(/\n/g,'<br>');
+  document.getElementById('letter-sig').textContent=`— ${yn}`;
+
+  // Quote
+  document.getElementById('big-quote').textContent=S.quote||DEF.quote;
+
+  // Finale sub
+  document.getElementById('finale-sub').textContent=`May this year bring you everything your heart has ever quietly hoped for. You deserve the whole sky — and so much more. Happy birthday, ${n}. 🥂`;
+
+  // Reasons
+  const ri=document.getElementById('reason-items');ri.innerHTML='';
+  const rs=S.reasons&&S.reasons.length?S.reasons:DEF.reasons;
+  rs.forEach((r,i)=>{
+    const d=document.createElement('div');d.className='reason-item reveal';
+    d.innerHTML=`<span class="reason-num">${String(i+1).padStart(2,'0')}</span><span class="reason-text">${r}</span>`;
+    ri.appendChild(d);
+  });
+
+  // Timeline
+  const tll=document.getElementById('tl-list');tll.innerHTML='';
+  const ts=S.timeline&&S.timeline.length?S.timeline:DEF.timeline;
+  ts.forEach(t=>{
+    const d=document.createElement('div');d.className='tl-entry reveal';
+    d.innerHTML=`<div class="tl-node">${t.emoji||'✦'}</div><p class="tl-year">${t.year||'A moment'}</p><p class="tl-text">${t.text||''}</p>`;
+    tll.appendChild(d);
+  });
+
+  // Gallery
+  const gg=document.getElementById('gallery-grid');gg.innerHTML='';
+  const ms=S.memories&&S.memories.length?S.memories:DEF.memories;
+  ms.forEach((m,i)=>{
+    const wrap=document.createElement('div');wrap.className='pcard-wrap reveal';
+    const card=document.createElement('div');card.className='pcard';
+
+    // front
+    const front=document.createElement('div');front.className='pcard-front';
+    if(m.img){
+      front.innerHTML=`<div class="pcard-photo"><img src="${m.img}" alt="Memory"></div><p class="pcard-caption">${m.caption||''}</p>`;
+    } else {
+      front.innerHTML=`<div class="pcard-photo"><div class="pcard-photo-placeholder"><span>📷</span><p>Add photo in editor</p></div></div><p class="pcard-caption">${m.caption||'A memory'}</p>`;
+    }
+
+    // back
+    const icons=['💌','💛','🌙','✨','🫶','💫'];
+    const back=document.createElement('div');back.className='pcard-back';
+    back.innerHTML=`<div class="pcard-back-icon">${icons[i%icons.length]}</div><p class="pcard-back-msg">${m.back||m.caption||'A beautiful moment'}</p><p class="pcard-back-date">${m.date||''}</p>`;
+
+    card.appendChild(front);card.appendChild(back);
+    card.addEventListener('click',()=>card.classList.toggle('flipped'));
+    wrap.appendChild(card);gg.appendChild(wrap);
+  });
+
+  initReveal();
+}
+
+/* ══════════════════ SCROLL REVEAL ══════════════════ */
+function initReveal(){
+  const els=document.querySelectorAll('.reveal,.reveal-left');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}});
+  },{threshold:.08});
+  els.forEach(el=>obs.observe(el));
+}
+
+function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+
+/* ══════════════════ PARTICLES ══════════════════ */
+const pC=document.getElementById('particles'),pX=pC.getContext('2d');
+let pW,pH,pts=[];
+function rpC(){pW=pC.width=window.innerWidth;pH=pC.height=window.innerHeight}
+function mkPt(){return{x:Math.random()*pW,y:Math.random()*pH,r:Math.random()*1.4+.3,dx:(Math.random()-.5)*.12,dy:-Math.random()*.28-.04,a:Math.random()*.55+.1,g:Math.random()>.5}}
+function drawPts(){
+  pX.clearRect(0,0,pW,pH);
+  pts.forEach(p=>{
+    pX.beginPath();pX.arc(p.x,p.y,p.r,0,Math.PI*2);
+    pX.fillStyle=p.g?`rgba(212,160,23,${p.a})`:`rgba(253,246,227,${p.a*.35})`;
+    pX.fill();
+    p.x+=p.dx;p.y+=p.dy;
+    if(p.y<-8){p.y=pH+8;p.x=Math.random()*pW}
+    if(p.x<-8)p.x=pW+8;if(p.x>pW+8)p.x=-8;
+  });
+  requestAnimationFrame(drawPts);
+}
+rpC();pts=Array.from({length:90},mkPt);drawPts();
+window.addEventListener('resize',rpC);
+
+/* ══════════════════ HERO STARS ══════════════════ */
+function buildStars(){
+  const c=document.getElementById('hero-stars');
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div');s.className='hero-star';
+    s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+    s.style.animationDuration=(2+Math.random()*4)+'s';
+    s.style.animationDelay=Math.random()*4+'s';
+    c.appendChild(s);
+  }
+}
+
+/* ══════════════════ ROSE PETALS ══════════════════ */
+function buildPetals(){
+  const c=document.getElementById('petals-container');
+  const petals=['🌸','🌺','🌷','✨','💫','🌹','⭐'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');p.className='petal';
+    p.textContent=petals[Math.floor(Math.random()*petals.length)];
+    p.style.left=Math.random()*100+'%';
+    p.style.top=-50+'px';
+    p.style.animationDuration=(5+Math.random()*7)+'s';
+    p.style.animationDelay=(Math.random()*6)+'s';
+    c.appendChild(p);
+  }
+}
+
+/* ══════════════════ MICROPHONE ══════════════════ */
+let audioCtx=null,analyser=null,micStream=null,micActive=false;
+let flamesBlow=[false,false,false,false,false];
+let alreadyBlew=false;
+
+async function startMic(){
+  try{
+    audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+    micStream=stream;micActive=true;
+    const src=audioCtx.createMediaStreamSource(stream);
+    analyser=audioCtx.createAnalyser();analyser.fftSize=512;
+    src.connect(analyser);
+    pollMic();
+    document.getElementById('mic-status').textContent='🎤 Blow into the mic — one candle at a time!';
+  }catch(e){
+    document.getElementById('mic-status').textContent='(Mic not available — use the button below)';
+  }
+}
+
+function pollMic(){
+  if(!analyser||alreadyBlew)return;
+  const data=new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(data);
+  const avg=data.reduce((a,b)=>a+b,0)/data.length;
+  const pct=Math.min(100,avg*2.8);
+  document.getElementById('mic-fill').style.width=pct+'%';
+  if(pct>60){
+    // blow next unblown candle
+    const next=flamesBlow.indexOf(false);
+    if(next>=0){
+      flamesBlow[next]=true;
+      document.getElementById('f'+(next+1)).classList.add('out');
+      if(flamesBlow.every(Boolean)){
+        alreadyBlew=true;
+        stopMic();
+        setTimeout(triggerReveal,700);
+        return;
+      }
+      // wait a beat before accepting next blow
+      setTimeout(()=>requestAnimationFrame(pollMic),800);
+      return;
+    }
+  }
+  requestAnimationFrame(pollMic);
+}
+
+function stopMic(){
+  micActive=false;
+  if(micStream)micStream.getTracks().forEach(t=>t.stop());
+  if(audioCtx&&audioCtx.state!=='closed')audioCtx.close();
+}
+
+function blowAll(){
+  if(alreadyBlew)return;
+  alreadyBlew=true;
+  stopMic();
+  // animate candles going out in sequence
+  [1,2,3,4,5].forEach((n,i)=>{
+    setTimeout(()=>document.getElementById('f'+n).classList.add('out'),i*220);
+  });
+  setTimeout(triggerReveal,1600);
+}
+
+function skipGate(){
+  alreadyBlew=true;stopMic();triggerReveal();
+}
+
+/* ══════════════════ REVEAL SEQUENCE ══════════════════ */
+function triggerReveal(){
+  // Flash white
+  const fl=document.getElementById('flash');
+  fl.style.opacity='1';
+  setTimeout(()=>{
+    fl.style.opacity='0';
+    // Shatter gate away
+    document.getElementById('gate').classList.add('shatter');
+    // Show main
+    document.getElementById('edit-bar').style.display='flex';
+    const m=document.getElementById('main');
+    m.style.opacity='0';m.classList.add('alive');
+    setTimeout(()=>{m.style.opacity='1';initReveal()},200);
+    // burst confetti
+    setTimeout(burstConfetti,500);
+    // big fireworks
+    setTimeout(launchFireworks,800);
+  },120);
+}
+
+/* ══════════════════ CONFETTI BURST ══════════════════ */
+const bC=document.getElementById('burst'),bX=bC.getContext('2d');
+let bW,bH;
+function rbC(){bW=bC.width=window.innerWidth;bH=bC.height=window.innerHeight}
+rbC();window.addEventListener('resize',rbC);
+
+let confParts=[];
+function burstConfetti(){
+  const colors=['#D4A017','#E8C36A','#ff6b9d','#c084fc','#60a5fa','#fff','#34d399','#fb923c','#E91E63'];
+  for(let i=0;i<200;i++){
+    const angle=(Math.random()*Math.PI*2);
+    const sp=4+Math.random()*14;
+    confParts.push({
+      x:bW*.5+(Math.random()-.5)*bW*.4,y:bH*.45,
+      vx:Math.cos(angle)*sp,vy:Math.sin(angle)*sp-8,
+      size:3+Math.random()*7,color:colors[Math.floor(Math.random()*colors.length)],
+      rot:Math.random()*360,rotV:(Math.random()-.5)*12,life:1,shape:Math.random()>.5?'rect':'circle'
+    });
+  }
+  animConf();
+}
+function animConf(){
+  if(!confParts.length)return;
+  bX.clearRect(0,0,bW,bH);
+  confParts.forEach(p=>{
+    bX.save();bX.globalAlpha=p.life;bX.fillStyle=p.color;
+    bX.translate(p.x,p.y);bX.rotate(p.rot*Math.PI/180);
+    if(p.shape==='circle'){bX.beginPath();bX.arc(0,0,p.size/2,0,Math.PI*2);bX.fill()}
+    else{bX.fillRect(-p.size/2,-p.size*.3,p.size,p.size*.6)}
+    bX.restore();
+    p.x+=p.vx;p.vy+=.35;p.y+=p.vy;p.rot+=p.rotV;p.life-=.014;
+  });
+  confParts=confParts.filter(p=>p.life>0);
+  if(confParts.length)requestAnimationFrame(animConf);
+  else bX.clearRect(0,0,bW,bH);
+}
+
+/* ══════════════════ FIREWORKS ══════════════════ */
+const fC=document.getElementById('fireworks'),fX=fC.getContext('2d');
+let fW,fH,rockets=[],fRunning=false;
+function rfC(){fW=fC.width=window.innerWidth;fH=fC.height=window.innerHeight}
+rfC();window.addEventListener('resize',rfC);
+
+const fColors=['#D4A017','#E8C36A','#ff6b9d','#c084fc','#60a5fa','#ffffff','#34d399','#fb923c','#E91E63','#F48FB1'];
+function mkRocket(){
+  return{x:Math.random()*fW,y:fH+10,vy:-(9+Math.random()*7),
+    peak:(fH*(.1+Math.random()*.45)),color:fColors[Math.floor(Math.random()*fColors.length)],
+    trail:[],exploded:false,particles:[]};
+}
+function explode(r){
+  for(let i=0;i<100;i++){
+    const a=Math.random()*Math.PI*2,sp=1+Math.random()*8;
+    const c2=fColors[Math.floor(Math.random()*fColors.length)];
+    r.particles.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,
+      color:Math.random()>.3?r.color:c2,life:1,size:1.5+Math.random()*3});
+  }
+}
+function animF(){
+  if(!fRunning)return;
+  fX.fillStyle='rgba(13,8,4,.18)';fX.fillRect(0,0,fW,fH);
+  if(Math.random()<.06)rockets.push(mkRocket());
+  rockets.forEach(r=>{
+    if(!r.exploded){
+      r.trail.push({x:r.x,y:r.y});
+      if(r.trail.length>18)r.trail.shift();
+      r.trail.forEach((t,i)=>{
+        fX.globalAlpha=(i/r.trail.length)*.7;
+        fX.beginPath();fX.arc(t.x,t.y,1.2,0,Math.PI*2);fX.fillStyle=r.color;fX.fill();
+      });fX.globalAlpha=1;
+      fX.beginPath();fX.arc(r.x,r.y,3,0,Math.PI*2);fX.fillStyle=r.color;fX.fill();
+      r.y+=r.vy;r.vy+=.2;
+      if(r.y<=r.peak){r.exploded=true;explode(r)}
+    } else {
+      r.particles.forEach(p=>{
+        fX.globalAlpha=p.life*.9;fX.beginPath();fX.arc(p.x,p.y,p.size,0,Math.PI*2);
+        fX.fillStyle=p.color;fX.fill();fX.globalAlpha=1;
+        p.x+=p.vx;p.vy+=.08;p.y+=p.vy;p.vx*=.98;p.life-=.016;
+      });
+      r.particles=r.particles.filter(p=>p.life>0);
+    }
+  });
+  rockets=rockets.filter(r=>!r.exploded||r.particles.length);
+  requestAnimationFrame(animF);
+}
+function launchFireworks(){
+  if(fRunning){rockets=[];return}
+  fRunning=true;fC.style.display='block';
+  fX.clearRect(0,0,fW,fH);animF();
+  setTimeout(()=>{fRunning=false;setTimeout(()=>{fC.style.display='none';fX.clearRect(0,0,fW,fH)},3000)},8000);
+}
+
+/* ══════════════════ EDITOR ══════════════════ */
+function openEditor(){
+  document.getElementById('overlay').classList.add('open');
+  document.getElementById('ed-name').value=S.name||'';
+  document.getElementById('ed-yourname').value=S.yourname||'';
+  document.getElementById('ed-date').value=S.date||'';
+  document.getElementById('ed-letter').value=S.letter||'';
+  document.getElementById('ed-quote').value=S.quote||DEF.quote;
+  document.getElementById('ed-reasons').value=(S.reasons||DEF.reasons).join('\n');
+  document.getElementById('ed-timeline').value=(S.timeline||DEF.timeline).map(t=>`${t.year}|${t.emoji||'✦'}|${t.text}`).join('\n');
+  buildMemEds();
+}
+function closeEditor(){document.getElementById('overlay').classList.remove('open')}
+
+function buildMemEds(){
+  const g=document.getElementById('mem-ed-grid');g.innerHTML='';
+  const ms=S.memories&&S.memories.length?S.memories:DEF.memories;
+  ms.forEach((m,i)=>{
+    const c=document.createElement('div');c.className='mem-ed-card';
+    c.innerHTML=`<p>Photo ${i+1}</p>
+      <div class="upload-zone ${m.img?'loaded':''}" id="uz-${i}">
+        <img id="uzimg-${i}" ${m.img?`src="${m.img}"`:''}  alt="">
+        <span class="up-text" ${m.img?'style="display:none"':''}>📷</span>
+        <span style="font-size:.65rem;display:${m.img?'none':'block'}">Tap to upload</span>
+        <input type="file" accept="image/*" onchange="handleImg(event,${i})">
+      </div>
+      <input type="text" id="mc-${i}" value="${m.caption||''}" placeholder="Caption on front" style="width:100%;margin-bottom:6px">
+      <input type="text" id="mb-${i}" value="${m.back||''}" placeholder="Secret message on back" style="width:100%;margin-bottom:6px">
+      <input type="text" id="md-${i}" value="${m.date||''}" placeholder="Date label" style="width:100%">`;
+    g.appendChild(c);
+  });
+}
+
+function handleImg(e,idx){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    imgStore[idx]=ev.target.result;
+    const uz=document.getElementById(`uz-${idx}`);
+    const im=document.getElementById(`uzimg-${idx}`);
+    if(im){im.src=ev.target.result;uz.classList.add('loaded');
+      uz.querySelector('.up-text').style.display='none';
+      uz.querySelectorAll('span:not(.up-text)').forEach(s=>{if(s.tagName==='SPAN')s.style.display='none'});
+    }
+  };reader.readAsDataURL(file);
+}
+
+function saveEdits(){
+  S.name=document.getElementById('ed-name').value.trim()||'My Love';
+  S.yourname=document.getElementById('ed-yourname').value.trim()||'Forever yours';
+  S.date=document.getElementById('ed-date').value.trim()||DEF.date;
+  S.letter=document.getElementById('ed-letter').value.trim();
+  S.quote=document.getElementById('ed-quote').value.trim()||DEF.quote;
+  S.reasons=document.getElementById('ed-reasons').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!S.reasons.length)S.reasons=DEF.reasons;
+  const tlRaw=document.getElementById('ed-timeline').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  S.timeline=tlRaw.map(line=>{const p=line.split('|');return{year:(p[0]||'').trim(),emoji:(p[1]||'✦').trim(),text:(p[2]||'').trim()}});
+  if(!S.timeline.length)S.timeline=DEF.timeline;
+  const ms=S.memories&&S.memories.length?S.memories:JSON.parse(JSON.stringify(DEF.memories));
+  ms.forEach((m,i)=>{
+    const mc=document.getElementById(`mc-${i}`);
+    const mb=document.getElementById(`mb-${i}`);
+    const md=document.getElementById(`md-${i}`);
+    if(mc)m.caption=mc.value.trim();if(mb)m.back=mb.value.trim();if(md)m.date=md.value.trim();
+    if(imgStore[i])m.img=imgStore[i];
+  });
+  S.memories=ms;save();render();closeEditor();
+}
+
+/* ══════════════════ INIT ══════════════════ */
+buildStars();buildPetals();render();startMic();
+</script>
+</body>
+</html>
